@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Warung Mozza — Point of Sale & Business Management</title>
+  <meta name="description" content="Aplikasi kasir digital modern, responsif, multi-user, manajemen stok & resep, laporan keuangan, dan integrasi Firebase untuk Warung Mozza." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236D28D9'/%3E%3Cstop offset='100%25' stop-color='%23F97316'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='57%25' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='28' fill='%23fff'%3EWM%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-backdrop-shape shape-1"></div>
+    <div class="login-backdrop-shape shape-2"></div>
+    <div class="login-card">
+      <div class="login-brand-panel">
+        <div class="brand-mark-lg">
+          <span class="brand-icon-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </span>
+          <div>
+            <h1>Warung Mozza</h1>
+            <p>Point of Sale &amp; Business Management</p>
+          </div>
+        </div>
+        <div class="login-hero-copy">
+          <h2>Kelola Kasir, Stok, Resep &amp; Keuangan dalam Satu Aplikasi.</h2>
+          <p>Dirancang khusus untuk warung makan, kedai minuman, dan kafe agar transaksi lebih cepat dan omzet terpantau real-time dari HP maupun laptop.</p>
+        </div>
+        <div class="login-feature-pills">
+          <span class="pill">⚡ Kasir Cepat &amp; Thermal Receipt</span>
+          <span class="pill">📦 Stok Produk &amp; Bahan Baku</span>
+          <span class="pill">👥 Multi-User RBAC</span>
+          <span class="pill">☁️ Siap Firebase Online</span>
+        </div>
+      </div>
+
+      <div class="login-form-panel">
+        <div class="login-sync-chip" id="login-sync-status">
+          <span class="status-dot"></span>
+          <span>Mode Demo Lokal (Siap Firebase)</span>
+        </div>
+        <h3>Masuk ke Sistem Kasir</h3>
+        <p class="text-muted">Gunakan email &amp; password akun Anda, atau pilih akun demo cepat di bawah.</p>
+
+        <form id="login-form" class="form-stack">
+          <div class="form-group">
+            <label for="login-email">Email</label>
+            <input type="email" id="login-email" class="input" placeholder="nama@warungmozza.id" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password / PIN</label>
+            <div class="input-password-wrap">
+              <input type="password" id="login-password" class="input" placeholder="Masukkan password" required autocomplete="current-password" />
+              <button type="button" class="btn-icon-ghost" id="toggle-login-pw" aria-label="Tampilkan password">👁</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="login-submit-btn">
+            Masuk Sekarang
+          </button>
+        </form>
+
+        <div class="login-error hidden" id="login-error"></div>
+
+        <div class="demo-accounts-box" id="demo-accounts-box">
+          <div class="demo-divider"><span>Akun Demo Cepat</span></div>
+          <div class="demo-grid">
+            <button type="button" class="demo-card" data-demo-email="owner@warungmozza.id" data-demo-pw="owner123">
+              <span class="demo-badge badge-purple">Owner</span>
+              <strong>Raka Pratama</strong>
+              <small>Akses Penuh (12 Menu)</small>
+            </button>
+            <button type="button" class="demo-card" data-demo-email="admin@warungmozza.id" data-demo-pw="admin123">
+              <span class="demo-badge badge-orange">Admin</span>
+              <strong>Dina Sari</strong>
+              <small>Produk, Stok &amp; Laporan</small>
+            </button>
+            <button type="button" class="demo-card" data-demo-email="kasir@warungmozza.id" data-demo-pw="kasir123">
+              <span class="demo-badge badge-emerald">Kasir</span>
+              <strong>Budi Santoso</strong>
+              <small>POS &amp; Riwayat Nota</small>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="sidebar-brand" data-nav="dashboard">
+          <div class="brand-logo-sq">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <div class="brand-text">
+            <strong id="sidebar-store-name">Warung Mozza</strong>
+            <small>POS &amp; Management</small>
+          </div>
+        </a>
+        <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn" title="Perkecil/Perlebar Sidebar" aria-label="Toggle sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <div class="user-mini-card">
+          <div class="user-avatar" id="sidebar-user-avatar">RP</div>
+          <div class="user-mini-info">
+            <strong id="sidebar-user-name">Raka Pratama</strong>
+            <span id="sidebar-user-role" class="role-pill">Owner</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout" id="logout-btn" title="Keluar dari akun">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Buka menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="page-heading">
+            <h1 id="topbar-title">Dashboard</h1>
+            <p id="topbar-subtitle">Ringkasan performa usaha hari ini</p>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="sync-indicator-btn" id="topbar-sync-btn" title="Status koneksi database">
+            <span class="status-dot"></span>
+            <span id="topbar-sync-label">Lokal Demo</span>
+          </button>
+          <button type="button" class="btn btn-accent btn-sm topbar-pos-btn" data-nav="pos">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+            <span>Buka Kasir</span>
+          </button>
+          <button type="button" class="icon-bell-btn" id="alerts-btn" title="Notifikasi stok menipis" aria-label="Notifikasi stok menipis">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            <span class="bell-badge hidden" id="alerts-badge">0</span>
+          </button>
+          <div class="topbar-date" id="topbar-date"></div>
+        </div>
+      </header>
+
+      <main id="view-container" class="view-container"></main>
+    </div>
+  </div>
+
+  <!-- MODAL SYSTEM -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-dialog" id="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modal-title">Judul Modal</h3>
+        <button type="button" class="btn-icon-ghost modal-close-btn" id="modal-close-btn" aria-label="Tutup modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="print-area" class="print-area"></div>
+
+  <script src="data.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="charts.js"></script>
+  <script src="views-pos.js"></script>
+  <script src="views-catalog.js"></script>
+  <script src="views-finance.js"></script>
+  <script src="views-admin.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
