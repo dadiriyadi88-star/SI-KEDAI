@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions for Warung Mozza RBAC
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function isOwner() {
+      return isSignedIn() && userRole() == 'owner';
+    }
+
+    function isAdminOrOwner() {
+      return isSignedIn() && (userRole() == 'owner' || userRole() == 'admin');
+    }
+
+    function isActiveStaff() {
+      return isSignedIn() &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.active == true;
+    }
+
+    // Users / Karyawan
+    match /users/{userId} {
+      allow read: if isSignedIn() && (request.auth.uid == userId || isAdminOrOwner());
+      allow create, update, delete: if isOwner();
+    }
+
+    // Categories
+    match /categories/{categoryId} {
+      allow read: if isActiveStaff();
+      allow write: if isAdminOrOwner();
+    }
+
+    // Products & Menu
+    match /products/{productId} {
+      allow read: if isActiveStaff();
+      allow write: if isAdminOrOwner();
+    }
+
+    // Inventory snapshot
+    match /inventory/{inventoryId} {
+      allow read: if isActiveStaff();
+      allow write: if isActiveStaff();
+    }
+
+    // Stock movements (audit trail)
+    match /stock_movements/{movementId} {
+      allow read: if isAdminOrOwner();
+      allow create: if isActiveStaff();
+      allow update, delete: if isOwner();
+    }
+
+    // Ingredients / Bahan Baku
+    match /ingredients/{ingredientId} {
+      allow read: if isActiveStaff();
+      allow create, delete: if isAdminOrOwner();
+      allow update: if isActiveStaff();
+    }
+
+    // Transactions
+    match /transactions/{transactionId} {
+      allow read: if isActiveStaff();
+      allow create: if isActiveStaff();
+      allow update: if isAdminOrOwner();
+      allow delete: if isOwner();
+    }
+
+    // Transaction details (line items)
+    match /transaction_details/{detailId} {
+      allow read: if isActiveStaff();
+      allow create: if isActiveStaff();
+      allow update, delete: if isAdminOrOwner();
+    }
+
+    // Expenses / Pengeluaran
+    match /expenses/{expenseId} {
+      allow read, write: if isAdminOrOwner();
+    }
+
+    // Settings / Profil Usaha & Struk
+    match /settings/{settingId} {
+      allow read: if isActiveStaff();
+      allow write: if isOwner() || (isAdminOrOwner() && settingId == 'receipt');
+    }
+  }
+}
