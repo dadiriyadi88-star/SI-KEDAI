@@ -71,6 +71,7 @@
     if (colName === 'settings' && payload) WM.state.settings = Object.assign({}, WM.state.settings, payload);
     else if (Array.isArray(payload)) WM.state[colName] = payload;
     WM.saveState(); WM.updateSidebarBadges();
+    if ((colName === 'users' || colName === 'settings') && WM.renderDemoCards) WM.renderDemoCards();
     if (WM.currentUser && WM.views[WM.currentView] && !['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement || {}).tagName)) {
       WM.views[WM.currentView](document.getElementById('view-container'));
     }
@@ -163,14 +164,46 @@
     WM.navigate(WM.ROLE_PERMISSIONS[user.role].menus.includes(hv) ? hv : 'dashboard');
   };
 
+  WM.renderDemoCards = function () {
+    const box = document.getElementById('demo-accounts-box');
+    const grid = document.getElementById('demo-grid');
+    if (!grid || !WM.state || !Array.isArray(WM.state.users)) return;
+    const show = WM.state.settings ? WM.state.settings.showDemoCards !== false : true;
+    if (box) box.classList.toggle('hidden', !show);
+    if (!show) return;
+    const roleMeta = [
+      { role: 'owner', label: 'Owner', badge: 'badge-purple', desc: 'Akses Penuh (12 Menu)' },
+      { role: 'admin', label: 'Admin', badge: 'badge-orange', desc: 'Produk, Stok &amp; Laporan' },
+      { role: 'kasir', label: 'Kasir', badge: 'badge-emerald', desc: 'POS &amp; Riwayat Nota' }
+    ];
+    const cards = roleMeta.map((rm) => {
+      const u = WM.state.users.find((x) => x.role === rm.role && x.active !== false);
+      if (!u) return '';
+      return `<button type="button" class="demo-card" data-demo-uid="${WM.esc(u.id)}">
+        <span class="demo-badge ${rm.badge}">${rm.label}</span>
+        <strong>${WM.esc(u.name)}</strong>
+        <small>${rm.desc}</small>
+      </button>`;
+    }).filter(Boolean);
+    grid.innerHTML = cards.join('');
+    grid.querySelectorAll('[data-demo-uid]').forEach((btn) => {
+      btn.onclick = () => {
+        const m = WM.state.users.find((u) => u.id === btn.dataset.demoUid && u.active !== false);
+        if (m) { WM.loginWithUser(m); WM.toast(`Masuk sebagai ${m.name}.`, 'success'); }
+      };
+    });
+  };
+
   WM.logout = function () {
     WM.currentUser = null; WM.cart = []; sessionStorage.removeItem(SESSION_KEY);
+    WM.renderDemoCards();
     document.getElementById('app-shell').classList.add('hidden');
     document.getElementById('login-screen').classList.remove('hidden');
   };
 
   document.addEventListener('DOMContentLoaded', async () => {
     WM.loadState();
+    WM.renderDemoCards();
     const dEl = document.getElementById('topbar-date');
     if (dEl) dEl.textContent = new Date().toLocaleDateString('id-ID', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
     if (WM.Firebase && WM.Firebase.getSavedConfig()) { const r = await WM.Firebase.connect(); if (r.ok) WM.Firebase.subscribeAll(WM.handleRemoteUpdate); }
@@ -189,7 +222,6 @@
       err.classList.add('hidden'); WM.loginWithUser(m); WM.toast(`Selamat datang, ${m.name}!`, 'success');
     };
     document.getElementById('toggle-login-pw').onclick = () => { const inp = document.getElementById('login-password'); inp.type = inp.type === 'password' ? 'text' : 'password'; };
-    document.querySelectorAll('[data-demo-email]').forEach((btn) => { btn.onclick = () => { const m = WM.state.users.find((u) => u.email.toLowerCase() === btn.dataset.demoEmail); if (m) { WM.loginWithUser(m); WM.toast(`Masuk sebagai ${m.name}.`, 'success'); } }; });
     document.getElementById('logout-btn').onclick = WM.logout;
     document.getElementById('sidebar-collapse-btn').onclick = () => document.getElementById('sidebar').classList.toggle('collapsed');
     document.getElementById('mobile-menu-btn').onclick = () => { document.getElementById('sidebar').classList.add('mobile-open'); document.getElementById('sidebar-backdrop').classList.remove('hidden'); };

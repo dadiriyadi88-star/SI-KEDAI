@@ -164,6 +164,7 @@
       invoicePrefix: 'SK', taxPercent: 0, receiptPaper: '80',
       receiptFooter: 'Terima kasih telah berbelanja di SI-KEDAI! Sampai jumpa kembali 🙏',
       showCashierOnReceipt: true, showCustomerOnReceipt: true, showNoteOnReceipt: true,
+      showDemoCards: true,
       invoiceCounter: invoiceSeq
     };
 
