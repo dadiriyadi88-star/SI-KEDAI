@@ -1,5 +1,5 @@
 /* =========================================================
-   WARUNG MOZZA — Zero-Dependency Responsive SVG Charts
+   SI-KEDAI — Zero-Dependency Responsive SVG Charts
    ========================================================= */
 
 (function () {

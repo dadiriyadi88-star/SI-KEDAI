@@ -1,5 +1,5 @@
 /* =========================================================
-   WARUNG MOZZA — Riwayat Transaksi, Pengeluaran & Laporan
+   SI-KEDAI — Riwayat Transaksi, Pengeluaran & Laporan
    ========================================================= */
 
 (function () {
@@ -32,7 +32,7 @@
     document.getElementById('tx-method').onchange = (e) => { txMethod = e.target.value; WM.views.transactions(container); };
     document.getElementById('tx-date').onchange = (e) => { txDateFilter = e.target.value; WM.views.transactions(container); };
     const rBtn = document.getElementById('tx-reset-filter'); if (rBtn) rBtn.onclick = () => { txSearch = ''; txMethod = 'all'; txDateFilter = ''; WM.views.transactions(container); };
-    document.getElementById('tx-export-csv').onclick = () => WM.downloadCSV('riwayat-transaksi-warung-mozza.csv', ['No Nota', 'Waktu', 'Kasir', 'Pelanggan', 'Metode', 'Subtotal', 'Diskon', 'Total', 'Status'], filtered.map((t) => [t.invoiceNo, WM.formatDateTime(t.createdAt), t.cashierName, t.customerName || 'Umum', t.paymentMethod, t.subtotal, t.discountAmount || 0, t.total, t.status]));
+    document.getElementById('tx-export-csv').onclick = () => WM.downloadCSV('riwayat-transaksi-si-kedai.csv', ['No Nota', 'Waktu', 'Kasir', 'Pelanggan', 'Metode', 'Subtotal', 'Diskon', 'Total', 'Status'], filtered.map((t) => [t.invoiceNo, WM.formatDateTime(t.createdAt), t.cashierName, t.customerName || 'Umum', t.paymentMethod, t.subtotal, t.discountAmount || 0, t.total, t.status]));
     container.querySelectorAll('[data-tx-view]').forEach((b) => { b.onclick = () => { const tx = WM.state.transactions.find((x) => x.id === b.dataset.txView); if (tx) WM.showReceiptModal(tx); }; });
     container.querySelectorAll('[data-tx-void]').forEach((b) => { b.onclick = () => {
       const tx = WM.state.transactions.find((x) => x.id === b.dataset.txVoid); if (!tx) return;

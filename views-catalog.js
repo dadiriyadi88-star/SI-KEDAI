@@ -1,5 +1,5 @@
 /* =========================================================
-   WARUNG MOZZA — Produk, Kategori, Stok & Bahan Baku Views
+   SI-KEDAI — Produk, Kategori, Stok & Bahan Baku Views
    ========================================================= */
 
 (function () {
@@ -38,7 +38,7 @@
 
   function openProductModal(product, parentContainer) {
     const isEdit = !!product;
-    const p = product || { sku: 'WM-' + Math.floor(100 + Math.random() * 899), name: '', categoryId: WM.state.categories[0] ? WM.state.categories[0].id : '', price: 15000, cost: 7000, stock: 20, minStock: 5, unit: 'porsi', emoji: '🍽️', image: '', active: true, description: '', recipe: [] };
+    const p = product || { sku: 'SK-' + Math.floor(100 + Math.random() * 899), name: '', categoryId: WM.state.categories[0] ? WM.state.categories[0].id : '', price: 15000, cost: 7000, stock: 20, minStock: 5, unit: 'porsi', emoji: '🍽️', image: '', active: true, description: '', recipe: [] };
     let draftRecipe = (p.recipe || []).map((r) => ({ ...r })), draftImage = p.image || '';
     function renderRecipeRows() {
       const wrap = document.getElementById('pm-recipe-rows'); if (!wrap) return;

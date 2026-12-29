@@ -1,5 +1,5 @@
 /* =========================================================
-   WARUNG MOZZA — Seed Data & Schema Utilities
+   SI-KEDAI — Seed Data & Schema Utilities
    ========================================================= */
 
 (function () {
@@ -33,10 +33,10 @@
 
   WM.createSeedData = function () {
     const users = [
-      { id: 'u-owner', name: 'Raka Pratama', email: 'owner@warungmozza.id', password: 'owner123', role: 'owner', phone: '0812-8800-1001', shift: 'Full Day', active: true, createdAt: daysAgoISO(120, 8, 0) },
-      { id: 'u-admin', name: 'Dina Sari', email: 'admin@warungmozza.id', password: 'admin123', role: 'admin', phone: '0812-8800-1002', shift: 'Pagi - Sore', active: true, createdAt: daysAgoISO(90, 8, 30) },
-      { id: 'u-kasir', name: 'Budi Santoso', email: 'kasir@warungmozza.id', password: 'kasir123', role: 'kasir', phone: '0812-8800-1003', shift: 'Siang - Malam', active: true, createdAt: daysAgoISO(60, 9, 0) },
-      { id: 'u-kasir2', name: 'Siti Rahma', email: 'siti@warungmozza.id', password: 'siti123', role: 'kasir', phone: '0812-8800-1004', shift: 'Pagi', active: true, createdAt: daysAgoISO(30, 9, 15) }
+      { id: 'u-owner', name: 'Raka Pratama', email: 'owner@sikedai.id', password: 'owner123', role: 'owner', phone: '0812-8800-1001', shift: 'Full Day', active: true, createdAt: daysAgoISO(120, 8, 0) },
+      { id: 'u-admin', name: 'Dina Sari', email: 'admin@sikedai.id', password: 'admin123', role: 'admin', phone: '0812-8800-1002', shift: 'Pagi - Sore', active: true, createdAt: daysAgoISO(90, 8, 30) },
+      { id: 'u-kasir', name: 'Budi Santoso', email: 'kasir@sikedai.id', password: 'kasir123', role: 'kasir', phone: '0812-8800-1003', shift: 'Siang - Malam', active: true, createdAt: daysAgoISO(60, 9, 0) },
+      { id: 'u-kasir2', name: 'Siti Rahma', email: 'siti@sikedai.id', password: 'siti123', role: 'kasir', phone: '0812-8800-1004', shift: 'Pagi', active: true, createdAt: daysAgoISO(30, 9, 15) }
     ];
 
     const categories = [
@@ -64,19 +64,19 @@
     ];
 
     const products = [
-      { id: 'p-geprek', sku: 'WM-MK01', name: 'Ayam Geprek', categoryId: 'cat-makanan', price: 18000, cost: 9800, stock: 32, minStock: 8, unit: 'porsi', emoji: '🍗', image: 'assets/images/ayam-geprek.jpg', active: true, description: 'Ayam goreng krispi geprek sambal bawang pedas + nasi hangat.', recipe: [{ ingredientId: 'ing-ayam', qty: 140 }, { ingredientId: 'ing-beras', qty: 150 }, { ingredientId: 'ing-cabe', qty: 25 }] },
-      { id: 'p-sambal-ijo', sku: 'WM-MK02', name: 'Ayam Sambal Ijo', categoryId: 'cat-makanan', price: 19000, cost: 10200, stock: 24, minStock: 8, unit: 'porsi', emoji: '🌶️', image: 'assets/images/ayam-sambal-ijo.jpg', active: true, description: 'Ayam krispi dengan siraman sambal ijo segar dan lalapan.', recipe: [{ ingredientId: 'ing-ayam', qty: 140 }, { ingredientId: 'ing-beras', qty: 150 }, { ingredientId: 'ing-cabe', qty: 30 }] },
-      { id: 'p-tekwan', sku: 'WM-MK03', name: 'Sate Tekwan', categoryId: 'cat-makanan', price: 15000, cost: 7200, stock: 28, minStock: 8, unit: 'porsi', emoji: '🍢', image: 'assets/images/sate-tekwan.jpg', active: true, description: 'Sate pentol ikan tekwan bakar kecap dengan kuah gurih hangat.', recipe: [{ ingredientId: 'ing-tekwan', qty: 5 }] },
-      { id: 'p-nasgor-mozza', sku: 'WM-MK04', name: 'Nasi Goreng Mozza', categoryId: 'cat-makanan', price: 22000, cost: 11800, stock: 6, minStock: 8, unit: 'porsi', emoji: '🧀', image: '', active: true, description: 'Signature nasi goreng spesial topping keju mozzarella leleh & telur.', recipe: [{ ingredientId: 'ing-beras', qty: 180 }, { ingredientId: 'ing-mozza', qty: 45 }, { ingredientId: 'ing-ayam', qty: 40 }] },
-      { id: 'p-esteh', sku: 'WM-MN01', name: 'Es Teh Manis', categoryId: 'cat-minuman', price: 5000, cost: 1500, stock: 85, minStock: 15, unit: 'cup', emoji: '🧊', image: 'assets/images/es-teh-manis.jpg', active: true, description: 'Teh melati seduh segar dengan es batu dan gula cair pas.', recipe: [{ ingredientId: 'ing-teh', qty: 150 }, { ingredientId: 'ing-cup', qty: 1 }] },
-      { id: 'p-esjeruk', sku: 'WM-MN02', name: 'Es Jeruk Segar', categoryId: 'cat-minuman', price: 8000, cost: 3100, stock: 42, minStock: 10, unit: 'cup', emoji: '🍊', image: '', active: true, description: 'Perasan jeruk segar asli tanpa pemanis buatan.', recipe: [{ ingredientId: 'ing-jeruk', qty: 2 }, { ingredientId: 'ing-cup', qty: 1 }] },
-      { id: 'p-kopisusu', sku: 'WM-MN03', name: 'Kopi Susu Gula Aren', categoryId: 'cat-minuman', price: 15000, cost: 6400, stock: 30, minStock: 10, unit: 'cup', emoji: '☕', image: '', active: true, description: 'Espresso arabika creamy berpadu fresh milk dan gula aren asli.', recipe: [{ ingredientId: 'ing-kopi', qty: 30 }, { ingredientId: 'ing-susu', qty: 120 }, { ingredientId: 'ing-aren', qty: 25 }, { ingredientId: 'ing-cup', qty: 1 }] },
-      { id: 'p-matcha', sku: 'WM-MN04', name: 'Iced Matcha Latte', categoryId: 'cat-minuman', price: 17000, cost: 7200, stock: 5, minStock: 8, unit: 'cup', emoji: '🍵', image: '', active: true, description: 'Matcha creamy premium dengan susu segar dingin.', recipe: [{ ingredientId: 'ing-matcha', qty: 12 }, { ingredientId: 'ing-susu', qty: 140 }, { ingredientId: 'ing-cup', qty: 1 }] },
-      { id: 'p-sosis', sku: 'WM-SN01', name: 'Sosis Panggang', categoryId: 'cat-snack', price: 12000, cost: 5500, stock: 22, minStock: 8, unit: 'porsi', emoji: '🌭', image: 'assets/images/sosis-panggang.jpg', active: true, description: 'Sosis sapi jumbo panggang bumbu BBQ pedas manis + mayo.', recipe: [{ ingredientId: 'ing-sosis', qty: 1 }] },
-      { id: 'p-kentang', sku: 'WM-SN02', name: 'Kentang Goreng', categoryId: 'cat-snack', price: 13000, cost: 5200, stock: 18, minStock: 8, unit: 'porsi', emoji: '🍟', image: '', active: true, description: 'Kentang goreng shoestring renyah dengan saus sambal & keju.', recipe: [{ ingredientId: 'ing-kentang', qty: 150 }] },
-      { id: 'p-risoles', sku: 'WM-SN03', name: 'Risoles Mayo Mozza', categoryId: 'cat-snack', price: 10000, cost: 4800, stock: 3, minStock: 6, unit: 'porsi', emoji: '🥟', image: '', active: true, description: 'Isi 2 pcs risoles smoked beef, telur, mayo & keju mozzarella.', recipe: [{ ingredientId: 'ing-mozza', qty: 20 }] },
-      { id: 'p-nasi', sku: 'WM-LN01', name: 'Nasi Putih Extra', categoryId: 'cat-lainnya', price: 5000, cost: 2000, stock: 50, minStock: 10, unit: 'porsi', emoji: '🍚', image: '', active: true, description: 'Tambahan seporsi nasi putih pulen hangat.', recipe: [{ ingredientId: 'ing-beras', qty: 150 }] },
-      { id: 'p-sambal', sku: 'WM-LN02', name: 'Extra Sambal Geprek', categoryId: 'cat-lainnya', price: 4000, cost: 1300, stock: 40, minStock: 10, unit: 'cup', emoji: '🔥', image: '', active: true, description: 'Tambahan sambal bawang pedas nampol.', recipe: [{ ingredientId: 'ing-cabe', qty: 20 }] }
+      { id: 'p-geprek', sku: 'SK-MK01', name: 'Ayam Geprek', categoryId: 'cat-makanan', price: 18000, cost: 9800, stock: 32, minStock: 8, unit: 'porsi', emoji: '🍗', image: 'assets/images/ayam-geprek.jpg', active: true, description: 'Ayam goreng krispi geprek sambal bawang pedas + nasi hangat.', recipe: [{ ingredientId: 'ing-ayam', qty: 140 }, { ingredientId: 'ing-beras', qty: 150 }, { ingredientId: 'ing-cabe', qty: 25 }] },
+      { id: 'p-sambal-ijo', sku: 'SK-MK02', name: 'Ayam Sambal Ijo', categoryId: 'cat-makanan', price: 19000, cost: 10200, stock: 24, minStock: 8, unit: 'porsi', emoji: '🌶️', image: 'assets/images/ayam-sambal-ijo.jpg', active: true, description: 'Ayam krispi dengan siraman sambal ijo segar dan lalapan.', recipe: [{ ingredientId: 'ing-ayam', qty: 140 }, { ingredientId: 'ing-beras', qty: 150 }, { ingredientId: 'ing-cabe', qty: 30 }] },
+      { id: 'p-tekwan', sku: 'SK-MK03', name: 'Sate Tekwan', categoryId: 'cat-makanan', price: 15000, cost: 7200, stock: 28, minStock: 8, unit: 'porsi', emoji: '🍢', image: 'assets/images/sate-tekwan.jpg', active: true, description: 'Sate pentol ikan tekwan bakar kecap dengan kuah gurih hangat.', recipe: [{ ingredientId: 'ing-tekwan', qty: 5 }] },
+      { id: 'p-nasgor-mozza', sku: 'SK-MK04', name: 'Nasi Goreng Mozza', categoryId: 'cat-makanan', price: 22000, cost: 11800, stock: 6, minStock: 8, unit: 'porsi', emoji: '🧀', image: '', active: true, description: 'Signature nasi goreng spesial topping keju mozzarella leleh & telur.', recipe: [{ ingredientId: 'ing-beras', qty: 180 }, { ingredientId: 'ing-mozza', qty: 45 }, { ingredientId: 'ing-ayam', qty: 40 }] },
+      { id: 'p-esteh', sku: 'SK-MN01', name: 'Es Teh Manis', categoryId: 'cat-minuman', price: 5000, cost: 1500, stock: 85, minStock: 15, unit: 'cup', emoji: '🧊', image: 'assets/images/es-teh-manis.jpg', active: true, description: 'Teh melati seduh segar dengan es batu dan gula cair pas.', recipe: [{ ingredientId: 'ing-teh', qty: 150 }, { ingredientId: 'ing-cup', qty: 1 }] },
+      { id: 'p-esjeruk', sku: 'SK-MN02', name: 'Es Jeruk Segar', categoryId: 'cat-minuman', price: 8000, cost: 3100, stock: 42, minStock: 10, unit: 'cup', emoji: '🍊', image: '', active: true, description: 'Perasan jeruk segar asli tanpa pemanis buatan.', recipe: [{ ingredientId: 'ing-jeruk', qty: 2 }, { ingredientId: 'ing-cup', qty: 1 }] },
+      { id: 'p-kopisusu', sku: 'SK-MN03', name: 'Kopi Susu Gula Aren', categoryId: 'cat-minuman', price: 15000, cost: 6400, stock: 30, minStock: 10, unit: 'cup', emoji: '☕', image: '', active: true, description: 'Espresso arabika creamy berpadu fresh milk dan gula aren asli.', recipe: [{ ingredientId: 'ing-kopi', qty: 30 }, { ingredientId: 'ing-susu', qty: 120 }, { ingredientId: 'ing-aren', qty: 25 }, { ingredientId: 'ing-cup', qty: 1 }] },
+      { id: 'p-matcha', sku: 'SK-MN04', name: 'Iced Matcha Latte', categoryId: 'cat-minuman', price: 17000, cost: 7200, stock: 5, minStock: 8, unit: 'cup', emoji: '🍵', image: '', active: true, description: 'Matcha creamy premium dengan susu segar dingin.', recipe: [{ ingredientId: 'ing-matcha', qty: 12 }, { ingredientId: 'ing-susu', qty: 140 }, { ingredientId: 'ing-cup', qty: 1 }] },
+      { id: 'p-sosis', sku: 'SK-SN01', name: 'Sosis Panggang', categoryId: 'cat-snack', price: 12000, cost: 5500, stock: 22, minStock: 8, unit: 'porsi', emoji: '🌭', image: 'assets/images/sosis-panggang.jpg', active: true, description: 'Sosis sapi jumbo panggang bumbu BBQ pedas manis + mayo.', recipe: [{ ingredientId: 'ing-sosis', qty: 1 }] },
+      { id: 'p-kentang', sku: 'SK-SN02', name: 'Kentang Goreng', categoryId: 'cat-snack', price: 13000, cost: 5200, stock: 18, minStock: 8, unit: 'porsi', emoji: '🍟', image: '', active: true, description: 'Kentang goreng shoestring renyah dengan saus sambal & keju.', recipe: [{ ingredientId: 'ing-kentang', qty: 150 }] },
+      { id: 'p-risoles', sku: 'SK-SN03', name: 'Risoles Mayo Mozza', categoryId: 'cat-snack', price: 10000, cost: 4800, stock: 3, minStock: 6, unit: 'porsi', emoji: '🥟', image: '', active: true, description: 'Isi 2 pcs risoles smoked beef, telur, mayo & keju mozzarella.', recipe: [{ ingredientId: 'ing-mozza', qty: 20 }] },
+      { id: 'p-nasi', sku: 'SK-LN01', name: 'Nasi Putih Extra', categoryId: 'cat-lainnya', price: 5000, cost: 2000, stock: 50, minStock: 10, unit: 'porsi', emoji: '🍚', image: '', active: true, description: 'Tambahan seporsi nasi putih pulen hangat.', recipe: [{ ingredientId: 'ing-beras', qty: 150 }] },
+      { id: 'p-sambal', sku: 'SK-LN02', name: 'Extra Sambal Geprek', categoryId: 'cat-lainnya', price: 4000, cost: 1300, stock: 40, minStock: 10, unit: 'cup', emoji: '🔥', image: '', active: true, description: 'Tambahan sambal bawang pedas nampol.', recipe: [{ ingredientId: 'ing-cabe', qty: 20 }] }
     ];
 
     const inventory = products.map((p) => ({
@@ -125,7 +125,7 @@
         const total = Math.max(0, subtotal - discountAmount);
         const amountPaid = method === 'Tunai' ? Math.ceil(total / 10000) * 10000 + (total % 10000 === 0 ? 10000 : 0) : total;
         const txId = 'tx-' + invoiceSeq;
-        const invoiceNo = 'WM-' + String(invoiceSeq).padStart(8, '0');
+        const invoiceNo = 'SK-' + String(invoiceSeq).padStart(8, '0');
 
         transactions.push({
           id: txId, invoiceNo, items, subtotal, discountType: 'nominal', discountValue: discountAmount, discountAmount,
@@ -159,10 +159,10 @@
     ];
 
     const settings = {
-      storeName: 'Warung Mozza', tagline: 'Warung Makan, Minuman & Kafe',
+      storeName: 'SI-KEDAI', tagline: 'Warung Makan, Minuman & Kafe',
       address: 'Jl. Melati Raya No. 28, Kemang, Jakarta Selatan', phone: '0812-8800-2026',
-      invoicePrefix: 'WM', taxPercent: 0, receiptPaper: '80',
-      receiptFooter: 'Terima kasih telah berbelanja di Warung Mozza! Sampai jumpa kembali 🙏',
+      invoicePrefix: 'SK', taxPercent: 0, receiptPaper: '80',
+      receiptFooter: 'Terima kasih telah berbelanja di SI-KEDAI! Sampai jumpa kembali 🙏',
       showCashierOnReceipt: true, showCustomerOnReceipt: true, showNoteOnReceipt: true,
       invoiceCounter: invoiceSeq
     };
@@ -198,6 +198,6 @@
   };
   WM.uid = function (prefix) { return (prefix || 'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6); };
   WM.initials = function (name) {
-    return String(name || 'WM').trim().split(/\s+/).slice(0, 2).map((s) => s[0] ? s[0].toUpperCase() : '').join('') || 'WM';
+    return String(name || 'SK').trim().split(/\s+/).slice(0, 2).map((s) => s[0] ? s[0].toUpperCase() : '').join('') || 'SK';
   };
 })();

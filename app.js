@@ -1,5 +1,5 @@
 /* =========================================================
-   WARUNG MOZZA — Core Application Router, Store & UI Engine
+   SI-KEDAI — Core Application Router, Store & UI Engine
    ========================================================= */
 
 (function () {
@@ -9,8 +9,8 @@
   WM.currentUser = null;
   WM.currentView = 'dashboard';
 
-  const STORAGE_KEY = 'wm_app_state_v1';
-  const SESSION_KEY = 'wm_session_user_id_v1';
+  const STORAGE_KEY = 'sikedai_app_state_v1';
+  const SESSION_KEY = 'sikedai_session_user_id_v1';
 
   const ICONS = {
     dashboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>',
@@ -139,7 +139,7 @@
     const perm = WM.ROLE_PERMISSIONS[WM.currentUser.role];
     if (!perm.menus.includes(viewId)) { WM.toast('Akses dibatasi.', 'warning'); viewId = 'dashboard'; }
     WM.currentView = viewId; window.location.hash = '#' + viewId;
-    const meta = NAV_META.find((m) => m.id === viewId) || { label: 'Warung Mozza', subtitle: '' };
+    const meta = NAV_META.find((m) => m.id === viewId) || { label: 'SI-KEDAI', subtitle: '' };
     document.getElementById('topbar-title').textContent = meta.label;
     document.getElementById('topbar-subtitle').textContent = meta.subtitle;
     document.querySelectorAll('.nav-item').forEach((el) => el.classList.toggle('active', el.dataset.nav === viewId));
@@ -154,7 +154,7 @@
     WM.currentUser = user; sessionStorage.setItem(SESSION_KEY, user.id);
     document.getElementById('login-screen').classList.add('hidden');
     document.getElementById('app-shell').classList.remove('hidden');
-    document.getElementById('sidebar-store-name').textContent = WM.state.settings.storeName || 'Warung Mozza';
+    document.getElementById('sidebar-store-name').textContent = WM.state.settings.storeName || 'SI-KEDAI';
     document.getElementById('sidebar-user-avatar').textContent = WM.initials(user.name);
     document.getElementById('sidebar-user-name').textContent = user.name;
     document.getElementById('sidebar-user-role').textContent = WM.ROLE_PERMISSIONS[user.role].label;

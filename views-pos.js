@@ -1,5 +1,5 @@
 /* =========================================================
-   WARUNG MOZZA — Dashboard & Kasir / POS Views
+   SI-KEDAI — Dashboard & Kasir / POS Views
    ========================================================= */
 
 (function () {
@@ -22,7 +22,7 @@
     return `
       <div class="receipt-paper ${paperClass}">
         <div class="receipt-center">
-          <p class="receipt-brand">${WM.esc((s.storeName || 'WARUNG MOZZA').toUpperCase())}</p>
+          <p class="receipt-brand">${WM.esc((s.storeName || 'SI-KEDAI').toUpperCase())}</p>
           <div>${WM.esc(s.tagline || 'Warung Makan & Minuman')}</div>
           ${s.address ? `<div style="font-size:10.5px;margin-top:2px">${WM.esc(s.address)}</div>` : ''}
           ${s.phone ? `<div style="font-size:10.5px">Telp: ${WM.esc(s.phone)}</div>` : ''}
@@ -49,7 +49,7 @@
 
   WM.buildReceiptText = function (tx) {
     const s = WM.state.settings || {};
-    const lines = [(s.storeName || 'WARUNG MOZZA').toUpperCase(), s.tagline || '', '--------------------------------',
+    const lines = [(s.storeName || 'SI-KEDAI').toUpperCase(), s.tagline || '', '--------------------------------',
       `No    : ${tx.invoiceNo}`, `Waktu : ${WM.formatDateTime(tx.createdAt)}`, `Kasir : ${tx.cashierName || '-'}`, '--------------------------------'];
     (tx.items || []).forEach((it) => { lines.push(it.name); lines.push(`${it.qty} x ${WM.formatRupiah(it.price)} = ${WM.formatRupiah(it.subtotal)}`); });
     lines.push('--------------------------------', `Subtotal  : ${WM.formatRupiah(tx.subtotal)}`, `Diskon    : ${WM.formatRupiah(tx.discountAmount || 0)}`);
@@ -288,7 +288,7 @@
           if (selectedMethod === 'Tunai' && paid < totals.total) return;
           const nextSeq = (WM.state.settings.invoiceCounter || 1234) + 1;
           WM.state.settings.invoiceCounter = nextSeq;
-          const invoiceNo = `${WM.state.settings.invoicePrefix || 'WM'}-${String(nextSeq).padStart(8, '0')}`;
+          const invoiceNo = `${WM.state.settings.invoicePrefix || 'SK'}-${String(nextSeq).padStart(8, '0')}`;
           const txId = WM.uid('tx'), nowIso = new Date().toISOString();
           const itemsCopy = WM.cart.map((it) => ({ productId: it.productId, name: it.name, price: it.price, cost: it.cost || 0, qty: it.qty, subtotal: it.price * it.qty, note: it.note || '' }));
           const totalCost = itemsCopy.reduce((s, it) => s + it.cost * it.qty, 0);

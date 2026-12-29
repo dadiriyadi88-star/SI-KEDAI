@@ -1,4 +1,4 @@
-# Warung Mozza — Point of Sale & Business Management
+# SI-KEDAI — Point of Sale & Business Management
 
 Aplikasi kasir digital modern, cerah, dan responsif untuk UMKM kuliner, warung makan, kedai minuman, dan kafe.
 
@@ -24,6 +24,6 @@ Di Vercel:
 - **Output Directory**: `.` *(atau kosongkan)*
 
 ## Akun Demo Cepat
-- **Owner**: `owner@warungmozza.id` / `owner123`
-- **Admin**: `admin@warungmozza.id` / `admin123`
-- **Kasir**: `kasir@warungmozza.id` / `kasir123`
+- **Owner**: `owner@sikedai.id` / `owner123`
+- **Admin**: `admin@sikedai.id` / `admin123`
+- **Kasir**: `kasir@sikedai.id` / `kasir123`

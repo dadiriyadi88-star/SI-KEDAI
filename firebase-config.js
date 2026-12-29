@@ -1,11 +1,11 @@
 /* =========================================================
-   WARUNG MOZZA — Firebase Auth & Cloud Firestore Adapter
+   SI-KEDAI — Firebase Auth & Cloud Firestore Adapter
    ========================================================= */
 
 (function () {
   window.WM = window.WM || {};
 
-  const FIREBASE_CONFIG_KEY = 'wm_firebase_config_v1';
+  const FIREBASE_CONFIG_KEY = 'sikedai_firebase_config_v1';
   const COLLECTIONS = ['users', 'categories', 'products', 'inventory', 'stock_movements', 'ingredients', 'transactions', 'transaction_details', 'expenses'];
   const DEFAULT_INLINE_CONFIG = null;
 
@@ -14,7 +14,7 @@
   adapter.getSavedConfig = function () {
     if (DEFAULT_INLINE_CONFIG && DEFAULT_INLINE_CONFIG.apiKey) return DEFAULT_INLINE_CONFIG;
     try {
-      const raw = localStorage.getItem(FIREBASE_CONFIG_KEY);
+      const raw = localStorage.getItem(FIREBASE_CONFIG_KEY) || localStorage.getItem('wm_firebase_config_v1');
       if (!raw) return null;
       const parsed = JSON.parse(raw);
       return (parsed && parsed.apiKey && parsed.projectId) ? parsed : null;
@@ -84,7 +84,7 @@
         const docs = [];
         snapshot.forEach((doc) => docs.push(Object.assign({ id: doc.id }, doc.data())));
         if (docs.length > 0 && typeof onUpdate === 'function') onUpdate(colName, docs);
-      }, (err) => console.warn('[Warung Mozza Firestore]', colName, err.message));
+      }, (err) => console.warn('[SI-KEDAI Firestore]', colName, err.message));
       adapter.unsubscribers.push(unsub);
     });
     const settingsUnsub = adapter.db.collection('settings').doc('store').onSnapshot((doc) => {
